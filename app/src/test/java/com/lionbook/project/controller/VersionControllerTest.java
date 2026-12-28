@@ -29,6 +29,7 @@ class VersionControllerTest {
     @MockitoBean
     private UserDetailsService userDetailsService;
 
+    // CI가 /api/version 응답 형식이 깨지는 것을 막아준다
     @Test
     void versionEndpointReturnsOkAndVersionField() throws Exception {
         mockMvc.perform(get("/api/version"))
