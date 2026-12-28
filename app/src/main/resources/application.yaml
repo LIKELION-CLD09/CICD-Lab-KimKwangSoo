@@ -1,0 +1,58 @@
+spring:
+  config:
+    # Spring Boot는 .env를 자동으로 읽지 않으므로 직접 import (앱은 app/에서 실행되고 .env도 같은 폴더에 있음)
+    # .properties는 기본이 ISO-8859-1이라 한글 값(관리자 이름 등)이 깨지므로 UTF-8로 읽도록 지정
+    import: optional:file:./.env[.properties][encoding=utf-8]
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  datasource:
+    # 로컬 실행은 기본값(localhost)으로, Docker에서는 DB_HOST=mysql(서비스 이름)로 접속
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:reservation_db}?createDatabaseIfNotExist=true&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update        # 초기 개발 단계라 Entity 변경을 자동 반영, 스키마가 안정되면 validate로 전환
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+server:
+  servlet:
+    session:
+      cookie:
+        same-site: lax
+# 관리자 계정이 하나도 없을 때 서버 시작 시 이 값으로 생성 (값은 .env의 ADMIN_*에서 읽음)
+admin:
+  login-id: ${ADMIN_LOGIN_ID:}
+  password: ${ADMIN_PASSWORD:}
+  employee-no: ${ADMIN_EMPLOYEE_NO:}
+  name: ${ADMIN_NAME:}
+springdoc:
+  swagger-ui:
+    csrf:
+      enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  version: ${APP_VERSION:v1}
+  color: ${APP_COLOR:blue}
+
+storage:
+  s3:
+    endpoint: ${S3_ENDPOINT:http://localhost:9000}
+    region: ${S3_REGION:ap-northeast-2}
+    bucket: ${S3_BUCKET:lab-uploads}
+    access-key: ${S3_ACCESS_KEY:minioadmin}
+    secret-key: ${S3_SECRET_KEY:minioadmin123}
+    path-style-access: ${S3_PATH_STYLE:true}

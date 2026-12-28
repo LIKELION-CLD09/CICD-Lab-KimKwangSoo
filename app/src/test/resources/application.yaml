@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    # 테스트는 로컬 MySQL 없이도 돌도록 인메모리 H2 사용 (main의 MySQL 설정을 덮어씀)
+    url: jdbc:h2:mem:testdb;MODE=MySQL
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+# main의 application.yaml을 통째로 덮어쓰므로 S3Client 빈 생성에 필요한 값을 더미로 채움 (실제 접속은 하지 않음)
+storage:
+  s3:
+    endpoint: http://localhost:9000
+    region: ap-northeast-2
+    bucket: test-bucket
+    access-key: test
+    secret-key: test
