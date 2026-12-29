@@ -14,9 +14,11 @@ spec:
       labels:
         app: my-app-canary
     spec:
+      imagePullSecrets:
+        - name: ghcr-secret
       containers:
         - name: my-app
-          image: my-app:v1
+          image: ghcr.io/likelion-cld09/cicd-lab-kimkwangsoo:sha-81ec26b
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
