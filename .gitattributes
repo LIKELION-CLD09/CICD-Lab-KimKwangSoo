@@ -1,8 +1,4 @@
-Set-Location C:\workspace\CICD-Lab-(영문이름)
-
-@"
 *.sh text eol=lf
 gradlew text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
-"@ | Set-Content -Path .gitattributes -Encoding ASCII
