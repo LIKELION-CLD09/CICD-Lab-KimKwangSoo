@@ -1,11 +1,6 @@
 name: Build and Push Docker Image to GHCR
 
 on:
-  push:
-    branches: [ main ]
-    paths:
-      - 'app/**'
-      - '.github/workflows/build-push.yml'
   workflow_dispatch:
 
 env:
